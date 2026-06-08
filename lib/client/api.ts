@@ -13,8 +13,10 @@ export const login = async (identity: string, password: string) => {
   const response = await fetch("/api/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ identity, password })
+    body: JSON.stringify({ identity, password }),
+    credentials: "include", // 🔥 WAJIB BANGET
   });
+
   return handleResponse<Session>(response);
 };
 
@@ -71,4 +73,33 @@ export const updateReportStatus = async (id: string, payload: { status: ReportSt
 export const fetchStats = async () => {
   const response = await fetch("/api/stats");
   return handleResponse<{ total: number; pending: number; inProgress: number; resolved: number }>(response);
+};
+
+export type ProfileData = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  role: string;
+  department: string | null;
+};
+
+export const fetchProfile = async () => {
+  const response = await fetch("/api/profile");
+  return handleResponse<ProfileData>(response);
+};
+
+export const updateProfile = async (payload: {
+  name?: string;
+  email?: string;
+  phone?: string;
+  currentPassword?: string;
+  newPassword?: string;
+}) => {
+  const response = await fetch("/api/profile", {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  return handleResponse<ProfileData>(response);
 };

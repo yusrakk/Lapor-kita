@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { readDB } from "../../../lib/server/db";
-import { canManageReports, getServerSession } from "../../../lib/server/session";
+import { getServerSession } from "../../../lib/server/session";
 
 export const dynamic = "force-dynamic";
 
@@ -11,15 +11,27 @@ export const GET = async () => {
   }
 
   const db = await readDB();
-  const reports = canManageReports(session.role)
-    ? db.reports
-    : db.reports.filter((report) => report.userId === session.id);
-  const total = reports.length;
-  const pending = reports.filter((report) => report.status === "pending").length;
-  const inProgress = reports.filter((report) => report.status === "in_progress").length;
-  const resolved = reports.filter((report) => report.status === "resolved").length;
+  let reports = db.reports;
+
+  if (session.role === "citizen") {
+    reports = reports.filter((r) => r.userId === session.id);
+  } else if (session.role === "officer") {
+    let dept = session.department;
+    if (!dept) {
+      const dbUser = db.users.find((u) => u.id === session.id);
+      dept = dbUser?.department;
+    }
+    reports = dept ? reports.filter((r) => r.assignedDepartment === dept) : [];
+  }
+  // admin & superadmin: semua
+
   return NextResponse.json({
     success: true,
-    data: { total, pending, inProgress, resolved }
+    data: {
+      total:      reports.length,
+      pending:    reports.filter((r) => r.status === "pending").length,
+      inProgress: reports.filter((r) => r.status === "in_progress").length,
+      resolved:   reports.filter((r) => r.status === "resolved").length,
+    },
   });
 };

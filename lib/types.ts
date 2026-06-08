@@ -49,6 +49,7 @@ export type Session = {
   name: string;
   role: Role;
   email: string;
+  department?: string;  // untuk petugas dinas
 };
 
 export const ROLE_LABELS: Record<Role, string> = {

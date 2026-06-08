@@ -9,33 +9,41 @@ import { login } from "../../lib/client/api";
 import { validateEmail, validatePhone, required } from "../../lib/validators";
 
 const DEMO_ACCOUNTS = [
-  { role: "Masyarakat",  email: "user@laporkita.id",       password: "user123",       color: "bg-blue-50 border-blue-200 text-blue-800",   dot: "bg-blue-500" },
-  // { role: "Petugas",     email: "officer@laporkita.id",    password: "officer123",    color: "bg-amber-50 border-amber-200 text-amber-800", dot: "bg-amber-500" },
-  { role: "Admin",       email: "admin@laporkita.id",      password: "admin123",      color: "bg-purple-50 border-purple-200 text-purple-800", dot: "bg-purple-500" },
-  // { role: "Super Admin", email: "superadmin@laporkita.id", password: "superadmin123", color: "bg-red-50 border-red-200 text-red-800",       dot: "bg-red-500" },
+  { role: "Masyarakat", email: "user@laporkita.id",              password: "user123",          color: "bg-blue-50 border-blue-200 text-blue-800",   dot: "bg-blue-500" },
+  { role: "Admin",       email: "admin@laporkita.id",             password: "admin123",         color: "bg-purple-50 border-purple-200 text-purple-800", dot: "bg-purple-500" },
+];
+
+const OFFICER_ACCOUNTS = [
+  { dept: "Dinas PU",          email: "officer.dpu@laporkita.id",        password: "dpu123" },
+  { dept: "DLH",               email: "officer.dlh@laporkita.id",        password: "dlh123" },
+  { dept: "Satpol PP",         email: "officer.satpol@laporkita.id",     password: "satpol123" },
+  { dept: "Dinas Perhubungan", email: "officer.dishub@laporkita.id",     password: "dishub123" },
+  { dept: "Diskominfo",        email: "officer.diskominfo@laporkita.id", password: "diskominfo123" },
+  { dept: "BPBD",              email: "officer.bpbd@laporkita.id",       password: "bpbd123" },
 ];
 
 export default function LoginPage() {
   const [identity, setIdentity] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [error, setError]       = useState<string | null>(null);
+  const [loading, setLoading]   = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [showOfficers, setShowOfficers] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const isEmail = validateEmail(identity);
     const isPhone = validatePhone(identity);
     if (!isEmail && !isPhone) { setError("Masukkan email atau nomor HP yang valid."); return; }
-    if (!required(password)) { setError("Password wajib diisi."); return; }
+    if (!required(password))  { setError("Password wajib diisi."); return; }
     setError(null);
     setLoading(true);
     try {
       const session = await login(identity, password);
       setSession(session);
-      if (session.role === "citizen") window.location.href = "/dashboard";
-      else if (session.role === "officer") window.location.href = "/dashboard";
-      else window.location.href = "/admin";
+      if (session.role === "citizen")       window.location.href = "/dashboard";
+      else if (session.role === "officer")  window.location.href = "/officer";
+      else                                  window.location.href = "/admin";
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login gagal.");
     } finally {
@@ -131,6 +139,37 @@ export default function LoginPage() {
                   <p className="text-[10px] font-mono opacity-60">{acc.password}</p>
                 </button>
               ))}
+            </div>
+
+            {/* Officer accounts - collapsible */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setShowOfficers(!showOfficers)}
+                className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold hover:bg-amber-100 transition-colors"
+              >
+                <span className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                  Akun Petugas Dinas (6 dinas)
+                </span>
+                <svg className={`w-3.5 h-3.5 transition-transform ${showOfficers ? "rotate-180" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              {showOfficers && (
+                <div className="mt-2 grid gap-1.5">
+                  {OFFICER_ACCOUNTS.map((acc) => (
+                    <button key={acc.dept} onClick={() => fillDemo(acc.email, acc.password)}
+                      className="border border-amber-200 rounded-xl p-2.5 text-left bg-amber-50 hover:bg-amber-100 transition-colors flex items-center justify-between">
+                      <div>
+                        <span className="text-xs font-bold text-amber-800">{acc.dept}</span>
+                        <p className="text-[10px] font-mono text-amber-700 opacity-80 mt-0.5">{acc.email}</p>
+                      </div>
+                      <span className="text-[10px] font-mono text-amber-600 bg-amber-100 px-2 py-0.5 rounded-lg">{acc.password}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>

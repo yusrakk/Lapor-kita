@@ -25,14 +25,6 @@
       "role": "admin"
     },
     {
-      "id": "usr-officer-001",
-      "name": "Petugas Dinas PU",
-      "email": "officer@laporkita.id",
-      "phone": "081100000003",
-      "password": "officer123",
-      "role": "officer"
-    },
-    {
       "id": "usr-citizen-001",
       "name": "Budi Santoso",
       "email": "user@laporkita.id",
@@ -47,6 +39,54 @@
       "phone": "0899875858",
       "password": "password123",
       "role": "citizen"
+    },
+    {
+      "id": "officer-dpu",
+      "name": "Petugas Dinas PU",
+      "email": "officer.dpu@laporkita.id",
+      "password": "dpu123",
+      "role": "officer",
+      "department": "Dinas PU"
+    },
+    {
+      "id": "officer-dlh",
+      "name": "Petugas DLH",
+      "email": "officer.dlh@laporkita.id",
+      "password": "dlh123",
+      "role": "officer",
+      "department": "DLH"
+    },
+    {
+      "id": "officer-sat",
+      "name": "Petugas Satpol PP",
+      "email": "officer.satpol@laporkita.id",
+      "password": "satpol123",
+      "role": "officer",
+      "department": "Satpol PP"
+    },
+    {
+      "id": "officer-dsh",
+      "name": "Petugas Dinas Perhubungan",
+      "email": "officer.dishub@laporkita.id",
+      "password": "dishub123",
+      "role": "officer",
+      "department": "Dinas Perhubungan"
+    },
+    {
+      "id": "officer-dki",
+      "name": "Petugas Diskominfo",
+      "email": "officer.diskominfo@laporkita.id",
+      "password": "diskominfo123",
+      "role": "officer",
+      "department": "Diskominfo"
+    },
+    {
+      "id": "officer-bpbd",
+      "name": "Petugas BPBD",
+      "email": "officer.bpbd@laporkita.id",
+      "password": "bpbd123",
+      "role": "officer",
+      "department": "BPBD"
     }
   ],
   "categories": [
@@ -283,6 +323,63 @@
       "createdAt": "2026-05-28T09:05:00Z",
       "updatedAt": "2026-05-30T04:15:00Z",
       "resolvedAt": "2026-05-30T04:15:00Z"
+    },
+    {
+      "id": "rpt-test-satpol-pp",
+      "ticketNumber": "LK-TEST-SAT",
+      "userId": "usr-citizen-001",
+      "reporterName": "Test User",
+      "title": "PKL liar menganggu ketertiban",
+      "description": "Laporan test untuk Satpol PP",
+      "categoryId": 3,
+      "status": "pending",
+      "latitude": -6.2088,
+      "longitude": 106.8456,
+      "address": "Jl. Contoh No. 1, Jakarta",
+      "upvoteCount": 0,
+      "assignedDepartment": "Satpol PP",
+      "attachments": [],
+      "history": [],
+      "createdAt": "2026-06-08T10:00:00.000Z",
+      "updatedAt": "2026-06-08T10:00:00.000Z"
+    },
+    {
+      "id": "rpt-test-diskominfo",
+      "ticketNumber": "LK-TEST-DIS",
+      "userId": "usr-citizen-001",
+      "reporterName": "Test User",
+      "title": "Website layanan tidak bisa diakses",
+      "description": "Laporan test untuk Diskominfo",
+      "categoryId": 6,
+      "status": "pending",
+      "latitude": -6.2088,
+      "longitude": 106.8456,
+      "address": "Jl. Contoh No. 1, Jakarta",
+      "upvoteCount": 0,
+      "assignedDepartment": "Diskominfo",
+      "attachments": [],
+      "history": [],
+      "createdAt": "2026-06-08T10:00:00.000Z",
+      "updatedAt": "2026-06-08T10:00:00.000Z"
+    },
+    {
+      "id": "rpt-test-bpbd",
+      "ticketNumber": "LK-TEST-BPB",
+      "userId": "usr-citizen-001",
+      "reporterName": "Test User",
+      "title": "Pohon tumbang menutup jalan",
+      "description": "Laporan test untuk BPBD",
+      "categoryId": 7,
+      "status": "pending",
+      "latitude": -6.2088,
+      "longitude": 106.8456,
+      "address": "Jl. Contoh No. 1, Jakarta",
+      "upvoteCount": 0,
+      "assignedDepartment": "BPBD",
+      "attachments": [],
+      "history": [],
+      "createdAt": "2026-06-08T10:00:00.000Z",
+      "updatedAt": "2026-06-08T10:00:00.000Z"
     }
   ]
 }

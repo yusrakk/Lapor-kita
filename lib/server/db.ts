@@ -10,6 +10,7 @@ export type UserRecord = {
   phone?: string;
   password: string;
   role: Role;
+  department?: string;  // untuk petugas dinas
 };
 
 export type Database = {
@@ -51,7 +52,8 @@ const ensurePostgresSchema = async () => {
         email TEXT NOT NULL UNIQUE,
         phone TEXT,
         password TEXT NOT NULL,
-        role TEXT NOT NULL
+        role TEXT NOT NULL,
+        department TEXT
       );
 
       CREATE TABLE IF NOT EXISTS categories (
@@ -104,7 +106,8 @@ export const readDB = async (): Promise<Database> => {
         email: row.email,
         phone: row.phone ?? undefined,
         password: row.password,
-        role: row.role as Role
+        role: row.role as Role,
+        department: row.department ?? undefined
       })),
       categories: categoriesResult.rows.map((row) => ({
         id: Number(row.id),
@@ -158,15 +161,16 @@ export const writeDB = async (data: Database) => {
 
       for (const user of data.users) {
         await client.query(
-          `INSERT INTO users (id, name, email, phone, password, role)
-           VALUES ($1, $2, $3, $4, $5, $6)
+          `INSERT INTO users (id, name, email, phone, password, role, department)
+           VALUES ($1, $2, $3, $4, $5, $6, $7)
            ON CONFLICT (id) DO UPDATE SET
              name = EXCLUDED.name,
              email = EXCLUDED.email,
              phone = EXCLUDED.phone,
              password = EXCLUDED.password,
-             role = EXCLUDED.role`,
-          [user.id, user.name, user.email, user.phone ?? null, user.password, user.role]
+             role = EXCLUDED.role,
+             department = EXCLUDED.department`,
+          [user.id, user.name, user.email, user.phone ?? null, user.password, user.role, user.department ?? null]
         );
       }
 
