@@ -188,8 +188,8 @@ export const ProfilePage = ({ backHref, backLabel = "Kembali" }: ProfilePageProp
       {tab === "edit" && (
         <div className="card p-6 space-y-5">
           <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">Edit Informasi</h2>
-          {error && <InlineAlert type="error" message={error} />}
-          {success && <InlineAlert type="success" message={success} />}
+          {error && <InlineAlert tone="danger" message={error} />}
+          {success && <InlineAlert tone="success" message={success} />}
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap</label>
@@ -237,8 +237,8 @@ export const ProfilePage = ({ backHref, backLabel = "Kembali" }: ProfilePageProp
       {tab === "password" && (
         <div className="card p-6 space-y-5">
           <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">Ubah Kata Sandi</h2>
-          {error && <InlineAlert type="error" message={error} />}
-          {success && <InlineAlert type="success" message={success} />}
+          {error && <InlineAlert tone="danger" message={error} />}
+          {success && <InlineAlert tone="success" message={success} />}
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Kata Sandi Lama</label>

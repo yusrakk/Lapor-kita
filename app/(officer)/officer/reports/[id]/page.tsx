@@ -36,7 +36,7 @@ export default function OfficerReportDetailPage() {
   const [report,       setReport]       = useState<Report | null>(null);
   const [categories,   setCategories]   = useState<Category[]>([]);
   const [note,         setNote]         = useState("");
-  const [message,      setMessage]      = useState<{ tone: "success" | "error"; text: string } | null>(null);
+  const [message,      setMessage]      = useState<{ tone: "success" | "danger"; text: string } | null>(null);
   const [submitting,   setSubmitting]   = useState(false);
   const [previewFiles, setPreviewFiles] = useState<{ file: File; dataUrl: string }[]>([]);
 
@@ -72,11 +72,11 @@ export default function OfficerReportDetailPage() {
   // ── Submit selesai + bukti ─────────────────────────────────────────────────
   const handleResolve = async () => {
     if (!note.trim()) {
-      setMessage({ tone: "error", text: "Catatan penyelesaian wajib diisi." });
+      setMessage({ tone: "danger", text: "Catatan penyelesaian wajib diisi." });
       return;
     }
     if (previewFiles.length === 0) {
-      setMessage({ tone: "error", text: "Lampirkan minimal 1 foto bukti penyelesaian." });
+      setMessage({ tone: "danger", text: "Lampirkan minimal 1 foto bukti penyelesaian." });
       return;
     }
 
@@ -114,7 +114,7 @@ export default function OfficerReportDetailPage() {
       setPreviewFiles([]);
       setMessage({ tone: "success", text: "Laporan berhasil ditandai selesai dan bukti telah dilampirkan." });
     } catch {
-      setMessage({ tone: "error", text: "Terjadi kesalahan. Silakan coba lagi." });
+      setMessage({ tone: "danger", text: "Terjadi kesalahan. Silakan coba lagi." });
     } finally {
       setSubmitting(false);
     }
